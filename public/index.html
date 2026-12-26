@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ónix Technologies — MiniOnix AI</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #121212;
+      --border: #1f1f1f;
+      --border-strong: #333333;
+      --text: #ffffff;
+      --text-muted: #9a9a9a;
+      --text-soft: #6e6e6e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #111;
+      display: block;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    /* VIEWS */
+    .view {
+      display: none;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* INICIO */
+    .hero {
+      text-align: center;
+      padding: 48px 16px 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      border-color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .info-card .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* BUSQUEDA / MINIONIX */
+    .search-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 150px);
+    }
+
+    .search-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .new-chat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .new-chat-btn:hover {
+      border-color: var(--text);
+    }
+
+    .minionix-stage {
+      text-align: center;
+      padding: 26px 12px 18px;
+    }
+
+    .minionix-bot {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .minionix-bot svg {
+      width: 68px;
+      height: 68px;
+      display: block;
+    }
+
+    .minionix-bot.is-thinking {
+      animation: botThinkSway 1.5s ease-in-out infinite;
+    }
+
+    .minionix-bot.is-thinking .bot-eye {
+      animation: botEyeThink 1.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes botThinkSway {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    @keyframes botEyeThink {
+      0%, 100% { transform: translateX(-1.5px) scaleY(0.85); opacity: 1; }
+      50% { transform: translateX(1.5px) scaleY(0.65); opacity: 0.7; }
+    }
+
+    .minionix-stage h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .minionix-stage p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chip:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .chat-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 8px 0 24px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .msg-avatar svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .msg-avatar.is-thinking svg {
+      animation: botThinkSway 1.2s ease-in-out infinite;
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: var(--text);
+      color: var(--bg);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-row.ai .msg-bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .thinking-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text);
+      animation: dotPulse 1.2s infinite ease-in-out;
+    }
+
+    .dots span:nth-child(2) { animation-delay: 0.2s; }
+    .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+
+    .composer {
+      position: sticky;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(12, 12, 12, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 8px 8px 18px;
+      margin-top: auto;
+    }
+
+    .composer input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    .composer input::placeholder {
+      color: var(--text-soft);
+    }
+
+    .send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--text);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .send-btn:hover {
+      opacity: 0.85;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* PROYECTOS */
+    .section-title {
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 28px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .project-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .project-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .project-card p.desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .meta-box span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .meta-box strong {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .gallery-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-soft);
+      margin: 18px 0 10px;
+    }
+
+    .gallery-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-banner img,
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-banner:hover img,
+    .gallery-tile:hover img {
+      transform: scale(1.02);
+    }
+
+    .gallery-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-tile {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-tile.square {
+      aspect-ratio: 1 / 1;
+    }
+
+    .img-fallback {
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 14px;
+      }
+      .status-pill {
+        display: none;
+      }
+      .grid-3, .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-2 {
+        grid-template-columns: 1fr;
+      }
+      .msg-bubble {
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand">
+      <img
+        class="brand-logo"
+        alt="Logo Ónix Technologies"
+        data-base="LOGO ONIX"
+        onerror="handleImgFallback(this)"
+      />
+      <span>Ónix Technologies</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Navegación principal">
+      <button class="nav-tab" data-tab="inicio">Inicio</button>
+      <button class="nav-tab active" data-tab="busqueda">Búsqueda</button>
+      <button class="nav-tab" data-tab="proyectos">Proyectos</button>
+    </nav>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>MiniOnix Online</span>
+    </div>
+  </header>
+
+  <!-- VISTA: INICIO -->
+  <main id="view-inicio" class="view">
+    <section class="hero">
+      <div class="hero-logo-wrap">
+        <img
+          class="hero-logo"
+          alt="Ónix Technologies"
+          data-base="LOGO ONIX"
+          onerror="handleImgFallback(this)"
+        />
+      </div>
+      <div class="eyebrow">Estudio Independiente · Caracas, Venezuela</div>
+      <h1>Ónix Technologies</h1>
+      <p>
+        Tecnología creativa, interfaces minimalistas y desarrollo de videojuegos indie en 2D.
+        Construimos experiencias digitales limpias, precisas e interactivas.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="switchTab('busqueda')">Hablar con MiniOnix</button>
+        <button class="btn" onclick="switchTab('proyectos')">Ver Proyectos</button>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="info-card">
+        <div class="label">Enfoque</div>
+        <h3>Indie 2D & IA</h3>
+        <p>Desarrollo de videojuegos sandbox en 2D y herramientas web ligeras centradas en el usuario.</p>
+      </div>
+      <div class="info-card">
+        <div class="label">Motor Principal</div>
+        <h3>Godot</h3>
+        <p>Arquitectura modular con GDScript, TileMapLayer y sistemas de iluminación día/noche en CanvasModulate.</p>
+      </div>
+      <div class="info-card">
+        <div class="label">Identidad</div>
+        <h3>Negro & Blanco</h3>
+        <p>Estética obsidiana minimalista pensada para destacar el contenido sin ruido visual.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISTA: BÚSQUEDA -->
+  <main id="view-busqueda" class="view active">
+    <div class="search-shell">
+      <div class="search-header">
+        <span>Conversación abierta con MiniOnix</span>
+        <button class="new-chat-btn" onclick="resetChat()">+ Nueva búsqueda</button>
+      </div>
+
+      <div id="minionix-stage" class="minionix-stage">
+        <div id="hero-bot" class="minionix-bot" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="16" width="40" height="32" rx="14" fill="#050505" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="32" y1="8" x2="32" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="7" r="2.5" fill="#ffffff"/>
+            <ellipse class="bot-eye" cx="24" cy="32" rx="3.5" ry="5" fill="#ffffff"/>
+            <ellipse class="bot-eye" cx="40" cy="32" rx="3.5" ry="5" fill="#ffffff"/>
+          </svg>
+        </div>
+        <h2 style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
+  Hola, soy MiniOnix
+  <span class="project-tag">DEMO 1</span>
+</h2>
+        <p>Me gusta aprender cosas nuevas, conversar y ayudarte a entender cualquier tema. ¿De qué quieres hablar hoy?</p>
+
+        <div class="chips" id="prompt-chips">
+          <button class="chip" onclick="useChip(this)">Cuéntame algo curioso que poca gente sepa y pregúntame qué opino.</button>
+          <button class="chip" onclick="useChip(this)">Explícame un tema interesante de ciencia o espacio de forma sencilla.</button>
+          <button class="chip" onclick="useChip(this)">¿Qué me recomendarías aprender esta semana?</button>
+          <button class="chip" onclick="useChip(this)">Conversemos sobre videojuegos indie y mundos 2D.</button>
+        </div>
+      </div>
+
+      <div id="chat-list" class="chat-list"></div>
+
+      <form class="composer" onsubmit="handleSend(event)">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Pregúntame o cuéntame lo que quieras..."
+          autocomplete="off"
+        />
+        <button id="send-btn" class="send-btn" type="submit" aria-label="Enviar mensaje">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- VISTA: PROYECTOS -->
+  <main id="view-proyectos" class="view">
+    <h1 class="section-title">Proyectos</h1>
+    <p class="section-sub">Desarrollo activo dentro de Ónix Technologies.</p>
+
+    <!-- BEYOND -->
+    <article class="project-card">
+      <div class="project-top">
+        <div class="project-identity">
+          <img
+            class="project-logo"
+            alt="Logo Beyond"
+            data-base="LOGO BEYOND"
+            onerror="handleImgFallback(this)"
+          />
+          <div>
+            <h2>Beyond</h2>
+            <span class="project-tag">En desarrollo · Godot 2D</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="desc">
+        Videojuego indie sandbox 2D de supervivencia y exploración ambientado en el planeta Nova.
+        Acompaña a Leo en un mundo dinámico con ciclo día/noche, exploración, construcción y narrativa ilustrada en cómic.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <span>Motor</span>
+          <strong>Godot (GDScript)</strong>
+        </div>
+        <div class="meta-box">
+          <span>Sistemas</span>
+          <strong>TileMapLayer & CanvasModulate</strong>
+        </div>
+        <div class="meta-box">
+          <span>Género</span>
+          <strong>Sandbox 2D / Supervivencia</strong>
+        </div>
+      </div>
+
+      <div class="gallery-label">Pantalla principal</div>
+      <div class="gallery-banner" onclick="openLightboxFromContainer(this)">
+        <img alt="Beyond" data-base="BEYOND" onerror="handleImgFallback(this)" />
+      </div>
+
+      <div class="gallery-label">Ilustraciones de cómic</div>
+      <div class="gallery-2">
+        <div class="gallery-tile" onclick="openLightboxFromContainer(this)">
+          <img alt="Comic 1 de Beyond" data-base="COMIC 1" onerror="handleImgFallback(this)" />
+        </div>
+        <div class="gallery-tile" onclick="openLightboxFromContainer(this)">
+          <img alt="Comic 2 de Beyond" data-base="COMIC 2" onerror="handleImgFallback(this)" />
+        </div>
+      </div>
+    </article>
+
+    <!-- MINIONIX IA -->
+    <article class="project-card">
+      <div class="project-top">
+        <div class="project-identity">
+          <div class="msg-avatar" style="width:52px;height:52px;border-radius:12px;">
+            <svg viewBox="0 0 64 64" fill="none" style="width:36px;height:36px;">
+              <rect x="12" y="16" width="40" height="32" rx="14" fill="#050505" stroke="#ffffff" stroke-width="2.5"/>
+              <line x1="32" y1="8" x2="32" y2="16" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="32" cy="7" r="2.5" fill="#ffffff"/>
+              <ellipse cx="24" cy="32" rx="3.5" ry="5" fill="#ffffff"/>
+              <ellipse cx="40" cy="32" rx="3.5" ry="5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+<h2 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+  MiniOnix IA
+  <span class="project-tag">DEMO 1</span>
+</h2>
+            <span class="project-tag">Activo · Asistente Conversacional</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="switchTab('busqueda')">Abrir en Búsqueda</button>
+      </div>
+
+      <p class="desc">
+        Mascota robótica oficial de Ónix Technologies (cuerpo negro, ojos blancos) diseñada como asistente conversacional e informativa dentro del portal web.
+      </p>
+
+      <div class="gallery-label">Retratos de MiniOnix</div>
+      <div class="gallery-4">
+        <div class="gallery-tile square" onclick="openLightboxFromContainer(this)">
+          <img alt="MiniOnix 1" data-base="MINIONIX1" onerror="handleImgFallback(this)" />
+        </div>
+        <div class="gallery-tile square" onclick="openLightboxFromContainer(this)">
+          <img alt="MiniOnix 2" data-base="MINIONIX2" onerror="handleImgFallback(this)" />
+        </div>
+        <div class="gallery-tile square" onclick="openLightboxFromContainer(this)">
+          <img alt="MiniOnix 3" data-base="MINIONI3" onerror="handleImgFallback(this)" />
+        </div>
+        <div class="gallery-tile square" onclick="openLightboxFromContainer(this)">
+          <img alt="MiniOnix 4" data-base="MINIONIX4" onerror="handleImgFallback(this)" />
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="forceCloseLightbox()" aria-label="Cerrar">&times;</button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" />
+  </div>
+
+  <script>
+    // CONFIGURACIÓN DE API
+    // Conectado por defecto al Worker/Function de Cloudflare Pages en /api/minionix.
+    // Si quieres probar en local sin backend, puedes poner temporalmente GEMINI_API_KEY (NO subir pública).
+    // Si ambos están vacíos y falla el proxy, MiniOnix usa el modo local de prueba.
+    const PROXY_ENDPOINT = "/api/minionix";
+    const GEMINI_API_KEY = "";
+    const GEMINI_MODEL = "gemini-2.5-flash";
+
+    const SYSTEM_INSTRUCTION =
+      "Eres MiniOnix, un asistente conversacional curioso, claro y cercano creado por Ónix Technologies. " +
+      "No te centres solo en Ónix; enfócate en conversar, aprender del usuario, informar bien y hacer preguntas naturales cuando tenga sentido. " +
+      "Responde siempre en español de forma concisa y útil.";
+
+    const IMAGE_EXTS = [".png", ".jpg", ".webp", ".jpeg"];
+
+    function initImages() {
+      document.querySelectorAll("img[data-base]").forEach((img) => {
+        img.dataset.extIndex = "0";
+        img.src = img.dataset.base + IMAGE_EXTS[0];
+      });
+    }
+
+    function handleImgFallback(img) {
+      const base = img.dataset.base;
+      if (!base) return;
+      let idx = parseInt(img.dataset.extIndex || "0", 10) + 1;
+      if (idx < IMAGE_EXTS.length) {
+        img.dataset.extIndex = String(idx);
+        img.src = base + IMAGE_EXTS[idx];
+      } else {
+        const parent = img.parentElement;
+        img.style.display = "none";
+        if (parent && (parent.classList.contains("gallery-tile") || parent.classList.contains("gallery-banner"))) {
+          if (!parent.querySelector(".img-fallback")) {
+            const ph = document.createElement("div");
+            ph.className = "img-fallback";
+            ph.textContent = base;
+            parent.appendChild(ph);
+          }
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".view").forEach((view) => {
+        view.classList.toggle("active", view.id === "view-" + tabName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function openLightboxFromContainer(container) {
+      const img = container.querySelector("img");
+      if (!img || img.style.display === "none" || !img.src) return;
+      document.getElementById("lightbox-img").src = img.src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox") forceCloseLightbox();
+    }
+
+    function forceCloseLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") forceCloseLightbox();
+    });
+
+    // CHAT LOGIC
+    let conversationHistory = [];
+    let isBusy = false;
+
+    const botMiniSvg = `
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="16" width="40" height="32" rx="14" fill="#050505" stroke="#ffffff" stroke-width="3"/>
+        <line x1="32" y1="8" x2="32" y2="16" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="7" r="3" fill="#ffffff"/>
+        <ellipse cx="24" cy="32" rx="4" ry="5.5" fill="#ffffff"/>
+        <ellipse cx="40" cy="32" rx="4" ry="5.5" fill="#ffffff"/>
+      </svg>`;
+
+    function useChip(btn) {
+      document.getElementById("chat-input").value = btn.textContent.trim();
+      handleSend(new Event("submit"));
+    }
+
+    function resetChat() {
+      conversationHistory = [];
+      document.getElementById("chat-list").innerHTML = "";
+      document.getElementById("minionix-stage").style.display = "block";
+      document.getElementById("chat-input").value = "";
+      document.getElementById("chat-input").focus();
+    }
+
+    function appendMessage(role, text, thinking = false) {
+      const list = document.getElementById("chat-list");
+      const row = document.createElement("div");
+      row.className = "msg-row " + role;
+
+      if (role === "ai") {
+        const av = document.createElement("div");
+        av.className = "msg-avatar" + (thinking ? " is-thinking" : "");
+        av.innerHTML = botMiniSvg;
+        row.appendChild(av);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+
+      if (thinking) {
+        bubble.innerHTML = `<span class="thinking-inline">Pensando <span class="dots"><span></span><span></span><span></span></span></span>`;
+      } else {
+        bubble.textContent = text;
+      }
+
+      row.appendChild(bubble);
+      list.appendChild(row);
+      row.scrollIntoView({ behavior: "smooth", block: "end" });
+      return row;
+    }
+
+    function getLocalFallbackReply(userText) {
+      const q = userText.toLowerCase();
+      if (q.includes("hola") || q.includes("buenas")) {
+        return "¡Hola! Estoy en modo local de respaldo porque el endpoint /api/minionix no está disponible aquí. ¿De qué quieres charlar?";
+      }
+      if (q.includes("curioso") || q.includes("dato")) {
+        return "Un dato curioso: los pulpos tienen tres corazones y su sangre es azul porque usa cobre en vez de hierro. ¿Qué te parece?";
+      }
+      if (q.includes("beyond") || q.includes("godot")) {
+        return "Beyond está tomando muy buena forma en Godot con TileMapLayer y CanvasModulate. ¿Qué mecánica quieres pulir primero?";
+      }
+      if (q.includes("ciencia") || q.includes("espacio")) {
+        return "En Venus un día dura más que un año venusiano porque rota muy lento sobre su eje. ¿Te interesa otro dato del espacio?";
+      }
+      return "Recibí tu mensaje: \"" + userText + "\". Modo respaldo local activo (sin conexión a /api/minionix ni GEMINI_API_KEY).";
+    }
+
+    async function fetchMiniOnixReply(userText) {
+      conversationHistory.push({ role: "user", parts: [{ text: userText }] });
+
+      if (PROXY_ENDPOINT && window.location.protocol !== "file:") {
+        try {
+          const res = await fetch(PROXY_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: SYSTEM_INSTRUCTION,
+              contents: conversationHistory
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data?.error || "Proxy HTTP " + res.status);
+          }
+          const reply =
+            data.reply ||
+            data.candidates?.[0]?.content?.parts?.[0]?.text ||
+            "No recibí texto del servidor.";
+          conversationHistory.push({ role: "model", parts: [{ text: reply }] });
+          return reply;
+        } catch (proxyErr) {
+          if (!GEMINI_API_KEY) {
+            await new Promise((r) => setTimeout(r, 700));
+            const fallback = getLocalFallbackReply(userText);
+            conversationHistory.push({ role: "model", parts: [{ text: fallback }] });
+            return fallback;
+          }
+          throw proxyErr;
+        }
+      }
+
+      if (GEMINI_API_KEY) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+            contents: conversationHistory
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || "Gemini HTTP " + res.status);
+        }
+        const reply =
+          data.candidates?.[0]?.content?.parts?.[0]?.text ||
+          "No pude generar una respuesta esta vez.";
+        conversationHistory.push({ role: "model", parts: [{ text: reply }] });
+        return reply;
+      }
+
+      await new Promise((r) => setTimeout(r, 850));
+      const localReply = getLocalFallbackReply(userText);
+      conversationHistory.push({ role: "model", parts: [{ text: localReply }] });
+      return localReply;
+    }
+
+    async function handleSend(e) {
+      e.preventDefault();
+      if (isBusy) return;
+
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      isBusy = true;
+      document.getElementById("send-btn").disabled = true;
+      document.getElementById("minionix-stage").style.display = "none";
+      document.getElementById("hero-bot").classList.add("is-thinking");
+      input.value = "";
+
+      appendMessage("user", text);
+      const thinkingRow = appendMessage("ai", "", true);
+
+      try {
+        const reply = await fetchMiniOnixReply(text);
+        thinkingRow.querySelector(".msg-avatar").classList.remove("is-thinking");
+        thinkingRow.querySelector(".msg-bubble").textContent = reply;
+      } catch (err) {
+        thinkingRow.querySelector(".msg-avatar").classList.remove("is-thinking");
+        thinkingRow.querySelector(".msg-bubble").textContent =
+          "Hubo un problema al conectar con MiniOnix (" + err.message + ").";
+      } finally {
+        document.getElementById("hero-bot").classList.remove("is-thinking");
+        document.getElementById("send-btn").disabled = false;
+        isBusy = false;
+        input.focus();
+      }
+    }
+
+    initImages();
+  </script>
+</body>
+</html>
