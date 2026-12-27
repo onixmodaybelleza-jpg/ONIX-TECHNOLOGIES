@@ -1,0 +1,7 @@
+name = "onix-technologies"
+main = "functions/api/minionix.js"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
